@@ -12,6 +12,7 @@ import {
 import { renderVenuesSection, destroyVenuesMap } from './sections/venues.js'
 import { renderDashboardSection } from './sections/dashboard.js'
 import { renderEventsSection } from './sections/events.js'
+import { renderScoutSection } from './sections/scout.js'
 import { renderVendorsSection } from './sections/vendors.js'
 import { renderOffersSection } from './sections/offers.js'
 import { renderCampaignsSection } from './sections/campaigns.js'
@@ -29,6 +30,7 @@ const TABS = [
   { id: 'dashboard', label: 'Dashboard', render: renderDashboardSection },
   { id: 'venues', label: 'Venues', render: renderVenuesSection },
   { id: 'events', label: 'Events', render: renderEventsSection },
+  { id: 'scout', label: 'Event Scout', render: renderScoutSection },
   { id: 'vendors', label: 'Vendors', render: renderVendorsSection },
   { id: 'offers', label: 'Offers', render: renderOffersSection },
   { id: 'campaigns', label: 'Campaigns', render: renderCampaignsSection },

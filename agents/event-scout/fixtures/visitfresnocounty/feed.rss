@@ -1,0 +1,390 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"
+	xmlns:content="http://purl.org/rss/1.0/modules/content/"
+	xmlns:wfw="http://wellformedweb.org/CommentAPI/"
+	xmlns:dc="http://purl.org/dc/elements/1.1/"
+	xmlns:atom="http://www.w3.org/2005/Atom"
+	xmlns:sy="http://purl.org/rss/1.0/modules/syndication/"
+	xmlns:slash="http://purl.org/rss/1.0/modules/slash/"
+	xmlns:georss="http://www.georss.org/georss"
+	xmlns:geo="http://www.w3.org/2003/01/geo/wgs84_pos#"
+	xmlns:media="http://search.yahoo.com/mrss/"
+	>
+	<channel>
+		<title>Events Calendar</title>
+		<atom:link href="http://www.visitfresnocounty.org/event/rss/" rel="self" type="application/rss+xml" />
+		<link>http://www.visitfresnocounty.org/event/rss/</link>
+		<description><![CDATA[ - (description removed from fixture)]]></description>
+		<pubdate>Tue, 15 Dec 2026 01:21:43 +0000</pubdate>
+
+		
+			<item>
+				<title>Bar Trivia Night at</title>
+				<link>https://www.visitfresnocounty.org/event/bar-trivia-night-at/7643/</link>
+				
+					<category><![CDATA[ Bars and Distilleries Events ]]></category>
+				
+				<guid ispermalink="false">https://www.visitfresnocounty.org/event/bar-trivia-night-at/7643/</guid>
+				<pubDate>Mon, 14 Dec 2026 23:59:59 -0800</pubDate>
+				<description><![CDATA[ - (description removed from fixture)]]></description>
+			</item>
+		
+			<item>
+				<title>Christopher Titus, Doomed to Repeat</title>
+				<link>https://www.visitfresnocounty.org/event/christopher-titus-doomed-to-repeat/9567/</link>
+				
+					<category><![CDATA[ Live Music and Concerts ]]></category>
+				
+				<guid ispermalink="false">https://www.visitfresnocounty.org/event/christopher-titus-doomed-to-repeat/9567/</guid>
+				<pubDate>Mon, 14 Dec 2026 23:59:59 -0800</pubDate>
+				<description><![CDATA[Starting 10/13/2026 - (description removed from fixture)]]></description>
+			</item>
+		
+			<item>
+				<title>Fresno Scavenger Hunt: Fresno Art &amp; History</title>
+				<link>https://www.visitfresnocounty.org/event/fresno-scavenger-hunt%3a-fresno-art-%26-history/8467/</link>
+				
+					<category><![CDATA[ Family Friendly ]]></category>
+				
+					<category><![CDATA[ Outdoors ]]></category>
+				
+				<guid ispermalink="false">https://www.visitfresnocounty.org/event/fresno-scavenger-hunt%3a-fresno-art-%26-history/8467/</guid>
+				<pubDate>Mon, 14 Dec 2026 23:59:59 -0800</pubDate>
+				<description><![CDATA[Starting 11/14/2025 - (description removed from fixture)]]></description>
+			</item>
+		
+			<item>
+				<title>La Comida Guild&apos;s Evening Preview</title>
+				<link>https://www.visitfresnocounty.org/event/la-comida-guilds-evening-preview/9638/</link>
+				
+					<category><![CDATA[ Holiday Events ]]></category>
+				
+				<guid ispermalink="false">https://www.visitfresnocounty.org/event/la-comida-guilds-evening-preview/9638/</guid>
+				<pubDate>Mon, 14 Dec 2026 23:59:59 -0800</pubDate>
+				<description><![CDATA[Starting 12/03/2026 - (description removed from fixture)]]></description>
+			</item>
+		
+			<item>
+				<title>Pet Photos with Santa at Fashion Fair Mall</title>
+				<link>https://www.visitfresnocounty.org/event/pet-photos-with-santa-at-fashion-fair-mall/9614/</link>
+				
+					<category><![CDATA[ Holiday Events ]]></category>
+				
+				<guid ispermalink="false">https://www.visitfresnocounty.org/event/pet-photos-with-santa-at-fashion-fair-mall/9614/</guid>
+				<pubDate>Mon, 14 Dec 2026 23:59:59 -0800</pubDate>
+				<description><![CDATA[11/16/2026 to 12/14/2026 - (description removed from fixture)]]></description>
+			</item>
+		
+			<item>
+				<title>Sounds of the Season</title>
+				<link>https://www.visitfresnocounty.org/event/sounds-of-the-season/9653/</link>
+				
+					<category><![CDATA[ Holiday Events ]]></category>
+				
+				<guid ispermalink="false">https://www.visitfresnocounty.org/event/sounds-of-the-season/9653/</guid>
+				<pubDate>Mon, 14 Dec 2026 23:59:59 -0800</pubDate>
+				<description><![CDATA[11/27/2026 to 12/24/2026 - (description removed from fixture)]]></description>
+			</item>
+		
+			<item>
+				<title>A Magical Cirque Christmas - Fresno</title>
+				<link>https://www.visitfresnocounty.org/event/a-magical-cirque-christmas-fresno/9307/</link>
+				
+					<category><![CDATA[ Entertainment ]]></category>
+				
+				<guid ispermalink="false">https://www.visitfresnocounty.org/event/a-magical-cirque-christmas-fresno/9307/</guid>
+				<pubDate>Tue, 15 Dec 2026 23:59:59 -0800</pubDate>
+				<description><![CDATA[12/15/2026 to 12/15/2026 - (description removed from fixture)]]></description>
+			</item>
+		
+			<item>
+				<title>Backyard 101 - Trivia</title>
+				<link>https://www.visitfresnocounty.org/event/backyard-101-trivia/8487/</link>
+				
+					<category><![CDATA[ Food &amp; Drink Events ]]></category>
+				
+					<category><![CDATA[ Bars and Distilleries Events ]]></category>
+				
+					<category><![CDATA[ Entertainment ]]></category>
+				
+				<guid ispermalink="false">https://www.visitfresnocounty.org/event/backyard-101-trivia/8487/</guid>
+				<pubDate>Tue, 15 Dec 2026 23:59:59 -0800</pubDate>
+				<description><![CDATA[11/18/2025 to 11/09/2027 - (description removed from fixture)]]></description>
+			</item>
+		
+			<item>
+				<title>Backyard101 - Trivia</title>
+				<link>https://www.visitfresnocounty.org/event/backyard101-trivia/6512/</link>
+				
+					<category><![CDATA[ Bars and Distilleries Events ]]></category>
+				
+					<category><![CDATA[ Brewery Events ]]></category>
+				
+					<category><![CDATA[ Entertainment ]]></category>
+				
+				<guid ispermalink="false">https://www.visitfresnocounty.org/event/backyard101-trivia/6512/</guid>
+				<pubDate>Tue, 15 Dec 2026 23:59:59 -0800</pubDate>
+				<description><![CDATA[Starting 03/12/2024 - (description removed from fixture)]]></description>
+			</item>
+		
+			<item>
+				<title>Bar Trivia @ The Point Restaurant, Bar &amp; Patio</title>
+				<link>https://www.visitfresnocounty.org/event/bar-trivia-%40-the-point-restaurant-bar-%26-patio/7648/</link>
+				
+					<category><![CDATA[ Bars and Distilleries Events ]]></category>
+				
+				<guid ispermalink="false">https://www.visitfresnocounty.org/event/bar-trivia-%40-the-point-restaurant-bar-%26-patio/7648/</guid>
+				<pubDate>Tue, 15 Dec 2026 23:59:59 -0800</pubDate>
+				<description><![CDATA[Starting 02/25/2025 - (description removed from fixture)]]></description>
+			</item>
+		
+			<item>
+				<title>Bar Trivia at PressBox Sports Grill (PB2)</title>
+				<link>https://www.visitfresnocounty.org/event/bar-trivia-at-pressbox-sports-grill-(pb2)/7644/</link>
+				
+					<category><![CDATA[ Bars and Distilleries Events ]]></category>
+				
+				<guid ispermalink="false">https://www.visitfresnocounty.org/event/bar-trivia-at-pressbox-sports-grill-(pb2)/7644/</guid>
+				<pubDate>Tue, 15 Dec 2026 23:59:59 -0800</pubDate>
+				<description><![CDATA[Starting 02/25/2025 - (description removed from fixture)]]></description>
+			</item>
+		
+			<item>
+				<title>City of Fresno&apos;s Civic Academy</title>
+				<link>https://www.visitfresnocounty.org/event/city-of-fresnos-civic-academy/8739/</link>
+				
+					<category><![CDATA[ Professional/ Networking ]]></category>
+				
+				<guid ispermalink="false">https://www.visitfresnocounty.org/event/city-of-fresnos-civic-academy/8739/</guid>
+				<pubDate>Tue, 15 Dec 2026 23:59:59 -0800</pubDate>
+				<description><![CDATA[Starting 03/03/2026 - (description removed from fixture)]]></description>
+			</item>
+		
+			<item>
+				<title>River Park Farmers Market</title>
+				<link>https://www.visitfresnocounty.org/event/river-park-farmers-market/4975/</link>
+				
+					<category><![CDATA[ Family Friendly ]]></category>
+				
+					<category><![CDATA[ Food &amp; Drink Events ]]></category>
+				
+				<guid ispermalink="false">https://www.visitfresnocounty.org/event/river-park-farmers-market/4975/</guid>
+				<pubDate>Tue, 15 Dec 2026 23:59:59 -0800</pubDate>
+				<description><![CDATA[Starting 06/14/2022 - (description removed from fixture)]]></description>
+			</item>
+		
+			<item>
+				<title>Signing Santa</title>
+				<link>https://www.visitfresnocounty.org/event/signing-santa/9652/</link>
+				
+					<category><![CDATA[ Holiday Events ]]></category>
+				
+				<guid ispermalink="false">https://www.visitfresnocounty.org/event/signing-santa/9652/</guid>
+				<pubDate>Tue, 15 Dec 2026 23:59:59 -0800</pubDate>
+				<description><![CDATA[12/01/2026 to 12/15/2026 - (description removed from fixture)]]></description>
+			</item>
+		
+			<item>
+				<title>Bar Trivia @ PressBox Grill (PB3 NE Fresno)</title>
+				<link>https://www.visitfresnocounty.org/event/bar-trivia-%40-pressbox-grill-(pb3-ne-fresno)/7645/</link>
+				
+					<category><![CDATA[ Bars and Distilleries Events ]]></category>
+				
+				<guid ispermalink="false">https://www.visitfresnocounty.org/event/bar-trivia-%40-pressbox-grill-(pb3-ne-fresno)/7645/</guid>
+				<pubDate>Wed, 16 Dec 2026 23:59:59 -0800</pubDate>
+				<description><![CDATA[ - (description removed from fixture)]]></description>
+			</item>
+		
+			<item>
+				<title>Bar Trivia @ Vibez Lounge</title>
+				<link>https://www.visitfresnocounty.org/event/bar-trivia-%40-vibez-lounge/7646/</link>
+				
+					<category><![CDATA[ Bars and Distilleries Events ]]></category>
+				
+				<guid ispermalink="false">https://www.visitfresnocounty.org/event/bar-trivia-%40-vibez-lounge/7646/</guid>
+				<pubDate>Wed, 16 Dec 2026 23:59:59 -0800</pubDate>
+				<description><![CDATA[Starting 02/26/2025 - (description removed from fixture)]]></description>
+			</item>
+		
+			<item>
+				<title>Bar Trivia Night at Wahoo&apos;s</title>
+				<link>https://www.visitfresnocounty.org/event/bar-trivia-night-at-wahoos/7957/</link>
+				
+					<category><![CDATA[ Food &amp; Drink Events ]]></category>
+				
+				<guid ispermalink="false">https://www.visitfresnocounty.org/event/bar-trivia-night-at-wahoos/7957/</guid>
+				<pubDate>Wed, 16 Dec 2026 23:59:59 -0800</pubDate>
+				<description><![CDATA[Starting 05/28/2025 - (description removed from fixture)]]></description>
+			</item>
+		
+			<item>
+				<title>CAWraoke Wednesdays with James Johnson!</title>
+				<link>https://www.visitfresnocounty.org/event/cawraoke-wednesdays-with-james-johnson!/4887/</link>
+				
+					<category><![CDATA[ Brewery Events ]]></category>
+				
+				<guid ispermalink="false">https://www.visitfresnocounty.org/event/cawraoke-wednesdays-with-james-johnson!/4887/</guid>
+				<pubDate>Wed, 16 Dec 2026 23:59:59 -0800</pubDate>
+				<description><![CDATA[Starting 05/18/2022 - (description removed from fixture)]]></description>
+			</item>
+		
+			<item>
+				<title>Geeks Who Drink Trivia</title>
+				<link>https://www.visitfresnocounty.org/event/geeks-who-drink-trivia/4836/</link>
+				
+					<category><![CDATA[ Brewery Events ]]></category>
+				
+				<guid ispermalink="false">https://www.visitfresnocounty.org/event/geeks-who-drink-trivia/4836/</guid>
+				<pubDate>Wed, 16 Dec 2026 23:59:59 -0800</pubDate>
+				<description><![CDATA[Starting 05/04/2022 - (description removed from fixture)]]></description>
+			</item>
+		
+			<item>
+				<title>Happy Hour Run</title>
+				<link>https://www.visitfresnocounty.org/event/happy-hour-run/8093/</link>
+				
+					<category><![CDATA[ Sports ]]></category>
+				
+					<category><![CDATA[ Family Friendly ]]></category>
+				
+					<category><![CDATA[ Outdoors ]]></category>
+				
+				<guid ispermalink="false">https://www.visitfresnocounty.org/event/happy-hour-run/8093/</guid>
+				<pubDate>Wed, 16 Dec 2026 23:59:59 -0800</pubDate>
+				<description><![CDATA[Starting 07/23/2025 - (description removed from fixture)]]></description>
+			</item>
+		
+			<item>
+				<title>Kaiser Permanente Fresno Farmers Market</title>
+				<link>https://www.visitfresnocounty.org/event/kaiser-permanente-fresno-farmers-market/5463/</link>
+				
+					<category><![CDATA[ Family Friendly ]]></category>
+				
+					<category><![CDATA[ Food &amp; Drink Events ]]></category>
+				
+					<category><![CDATA[ Outdoors ]]></category>
+				
+				<guid ispermalink="false">https://www.visitfresnocounty.org/event/kaiser-permanente-fresno-farmers-market/5463/</guid>
+				<pubDate>Wed, 16 Dec 2026 23:59:59 -0800</pubDate>
+				<description><![CDATA[Starting 01/18/2023 - (description removed from fixture)]]></description>
+			</item>
+		
+			<item>
+				<title>Let&apos;s Get Connected: Cafe/Tea Chats</title>
+				<link>https://www.visitfresnocounty.org/event/lets-get-connected%3a-cafe-tea-chats/9295/</link>
+				
+					<category><![CDATA[ Professional/ Networking ]]></category>
+				
+				<guid ispermalink="false">https://www.visitfresnocounty.org/event/lets-get-connected%3a-cafe-tea-chats/9295/</guid>
+				<pubDate>Wed, 16 Dec 2026 23:59:59 -0800</pubDate>
+				<description><![CDATA[ - (description removed from fixture)]]></description>
+			</item>
+		
+			<item>
+				<title>WILD WEDNESDAYS KARAOKE PARTY @ BOBBY SALAZAR&apos;S TAQUERIA (Tower District)</title>
+				<link>https://www.visitfresnocounty.org/event/wild-wednesdays-karaoke-party-%40-bobby-salazars-taqueria-(tower-district)/6979/</link>
+				
+					<category><![CDATA[ Live Music and Concerts ]]></category>
+				
+					<category><![CDATA[ Food &amp; Drink Events ]]></category>
+				
+					<category><![CDATA[ Bars and Distilleries Events ]]></category>
+				
+					<category><![CDATA[ Entertainment ]]></category>
+				
+				<guid ispermalink="false">https://www.visitfresnocounty.org/event/wild-wednesdays-karaoke-party-%40-bobby-salazars-taqueria-(tower-district)/6979/</guid>
+				<pubDate>Wed, 16 Dec 2026 23:59:59 -0800</pubDate>
+				<description><![CDATA[Starting 07/31/2024 - (description removed from fixture)]]></description>
+			</item>
+		
+			<item>
+				<title>ZooLights</title>
+				<link>https://www.visitfresnocounty.org/event/zoolights/9697/</link>
+				
+					<category><![CDATA[ Holiday Events ]]></category>
+				
+				<guid ispermalink="false">https://www.visitfresnocounty.org/event/zoolights/9697/</guid>
+				<pubDate>Wed, 16 Dec 2026 23:59:59 -0800</pubDate>
+				<description><![CDATA[11/19/2026 to 01/03/2027 - (description removed from fixture)]]></description>
+			</item>
+		
+			<item>
+				<title>Bar Trivia @ Bobby Salazar&apos;s (Old Town Clovis)</title>
+				<link>https://www.visitfresnocounty.org/event/bar-trivia-%40-bobby-salazars-(old-town-clovis)/7647/</link>
+				
+					<category><![CDATA[ Bars and Distilleries Events ]]></category>
+				
+				<guid ispermalink="false">https://www.visitfresnocounty.org/event/bar-trivia-%40-bobby-salazars-(old-town-clovis)/7647/</guid>
+				<pubDate>Thu, 17 Dec 2026 23:59:59 -0800</pubDate>
+				<description><![CDATA[Starting 02/27/2025 - (description removed from fixture)]]></description>
+			</item>
+		
+			<item>
+				<title>Bar Trivia @ Tap &amp; Cellar</title>
+				<link>https://www.visitfresnocounty.org/event/bar-trivia-%40-tap-%26-cellar/7649/</link>
+				
+					<category><![CDATA[ Bars and Distilleries Events ]]></category>
+				
+				<guid ispermalink="false">https://www.visitfresnocounty.org/event/bar-trivia-%40-tap-%26-cellar/7649/</guid>
+				<pubDate>Thu, 17 Dec 2026 23:59:59 -0800</pubDate>
+				<description><![CDATA[Starting 02/27/2025 - (description removed from fixture)]]></description>
+			</item>
+		
+			<item>
+				<title>Candlelight: Coldplay &amp; Imagine Dragons</title>
+				<link>https://www.visitfresnocounty.org/event/candlelight%3a-coldplay-%26-imagine-dragons/9549/</link>
+				
+					<category><![CDATA[ Live Music and Concerts ]]></category>
+				
+				<guid ispermalink="false">https://www.visitfresnocounty.org/event/candlelight%3a-coldplay-%26-imagine-dragons/9549/</guid>
+				<pubDate>Thu, 17 Dec 2026 23:59:59 -0800</pubDate>
+				<description><![CDATA[12/17/2026 to 12/17/2026 - (description removed from fixture)]]></description>
+			</item>
+		
+			<item>
+				<title>Candlelight: Tribute to Fleetwood Mac</title>
+				<link>https://www.visitfresnocounty.org/event/candlelight%3a-tribute-to-fleetwood-mac/9550/</link>
+				
+					<category><![CDATA[ Entertainment ]]></category>
+				
+				<guid ispermalink="false">https://www.visitfresnocounty.org/event/candlelight%3a-tribute-to-fleetwood-mac/9550/</guid>
+				<pubDate>Thu, 17 Dec 2026 23:59:59 -0800</pubDate>
+				<description><![CDATA[12/17/2026 to 12/17/2026 - (description removed from fixture)]]></description>
+			</item>
+		
+			<item>
+				<title>Hula Classes</title>
+				<link>https://www.visitfresnocounty.org/event/hula-classes/9521/</link>
+				
+					<category><![CDATA[ Arts &amp; Culture ]]></category>
+				
+				<guid ispermalink="false">https://www.visitfresnocounty.org/event/hula-classes/9521/</guid>
+				<pubDate>Thu, 17 Dec 2026 23:59:59 -0800</pubDate>
+				<description><![CDATA[10/08/2026 to 01/07/2027 - (description removed from fixture)]]></description>
+			</item>
+		
+			<item>
+				<title>Trivia Thursdays</title>
+				<link>https://www.visitfresnocounty.org/event/trivia-thursdays/8253/</link>
+				
+					<category><![CDATA[ Family Friendly ]]></category>
+				
+					<category><![CDATA[ Arts &amp; Culture ]]></category>
+				
+					<category><![CDATA[ Food &amp; Drink Events ]]></category>
+				
+					<category><![CDATA[ Bars and Distilleries Events ]]></category>
+				
+					<category><![CDATA[ Brewery Events ]]></category>
+				
+					<category><![CDATA[ Outdoors ]]></category>
+				
+					<category><![CDATA[ Entertainment ]]></category>
+				
+				<guid ispermalink="false">https://www.visitfresnocounty.org/event/trivia-thursdays/8253/</guid>
+				<pubDate>Thu, 17 Dec 2026 23:59:59 -0800</pubDate>
+				<description><![CDATA[Starting 09/18/2025 - (description removed from fixture)]]></description>
+			</item>
+		
+	</channel>
+</rss>

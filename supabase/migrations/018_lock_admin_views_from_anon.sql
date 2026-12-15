@@ -1,23 +1,18 @@
 -- ============================================================
--- Admin-only views were readable by signed-out visitors.
+-- Already applied to the live database (Supabase migration
+-- 20261114224105, "lock_admin_views_from_anon"). This file mirrors it
+-- so the repo matches the DB.
 --
--- slot_availability (revenue per venue/event), recent_activity (the last
--- 300 fan/vendor events) and token_integrity (fraud signals) are plain
--- views owned by postgres with security_invoker off, so row-level security
--- on the tables underneath doesn't apply -- and Supabase's default grants
--- give `anon` SELECT on every new object in public. Anyone with the public
--- anon key (it ships in the site's JavaScript) could query them through
--- the REST API with no login.
---
--- campaign_report / campaign_hourly / venue_diagnostics are NOT affected:
--- they use security_invoker, so anon sees 0 rows.
---
--- Fix: take the grants away from anon, and leave signed-in users read-only.
--- The admin dashboard reads these as an authenticated user, so nothing in
--- the app changes.
+-- slot_availability, recent_activity and token_integrity were readable
+-- by signed-out visitors: plain views (security_invoker off) plus
+-- Supabase's default grants. Never re-grant these to anon or PUBLIC.
 -- ============================================================
-revoke all on public.slot_availability, public.recent_activity, public.token_integrity from anon;
-
-revoke insert, update, delete, truncate, references, trigger
-  on public.slot_availability, public.recent_activity, public.token_integrity
-  from authenticated;
+revoke all on public.slot_availability from anon;
+revoke all on public.recent_activity from anon;
+revoke all on public.token_integrity from anon;
+revoke all on public.slot_availability from public;
+revoke all on public.recent_activity from public;
+revoke all on public.token_integrity from public;
+grant select on public.slot_availability to authenticated;
+grant select on public.recent_activity to authenticated;
+grant select on public.token_integrity to authenticated;

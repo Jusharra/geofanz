@@ -1,8 +1,25 @@
-import { listEvents, upsertEvent, deleteEvent, listVenues } from '../lib/data.js'
-import { escapeHtml, toLocalInputValue } from '../lib/dom.js'
+import { listEvents, upsertEvent, deleteEvent, listVenues, listVendorLeads } from '../lib/data.js'
+import { escapeHtml, escapeAttr, toLocalInputValue } from '../lib/dom.js'
 import { toastSuccess, toastError } from '../lib/toast.js'
 
 let editingId = null
+let leadsByEvent = new Map()
+
+function afterPartyHtml(eventId) {
+  const leads = leadsByEvent.get(eventId)
+  if (!leads?.length) return ''
+  return `
+    <details class="mt-1">
+      <summary class="text-xs text-hot font-semibold cursor-pointer">After-party leads (${leads.length})</summary>
+      <ul class="mt-1 space-y-0.5">
+        ${leads
+          .map(
+            (l) => `<li class="text-xs text-white/50">${escapeHtml(l.business_name)} · ${escapeHtml(l.status)} · <a class="underline" href="${escapeAttr(/^https?:\/\//i.test(l.source_url) ? l.source_url : '#')}" target="_blank" rel="noopener">source</a></li>`
+          )
+          .join('')}
+      </ul>
+    </details>`
+}
 
 const fmt = (iso) => new Date(iso).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })
 
@@ -18,7 +35,18 @@ function sortEvents(events) {
 }
 
 export async function renderEventsSection(container) {
-  const [events, venues] = await Promise.all([listEvents(), listVenues()])
+  const [events, venues, leads] = await Promise.all([
+    listEvents(),
+    listVenues(),
+    // The leads table arrives with the Event Scout migration; the Events tab
+    // must keep working without it.
+    listVendorLeads().catch(() => []),
+  ])
+  leadsByEvent = new Map()
+  for (const lead of leads.filter((l) => l.event_id)) {
+    if (!leadsByEvent.has(lead.event_id)) leadsByEvent.set(lead.event_id, [])
+    leadsByEvent.get(lead.event_id).push(lead)
+  }
 
   container.innerHTML = `
     <div class="grid md:grid-cols-2 gap-6">
@@ -98,6 +126,7 @@ function renderList(container, events) {
           <p class="font-semibold text-sm truncate">${escapeHtml(e.name)} ${e.active ? '' : '<span class="text-white/30">(inactive)</span>'}</p>
           <p class="text-xs text-white/40">${escapeHtml(e.venues?.name ?? '—')}${e.expected_attendance != null ? ` · ~${Number(e.expected_attendance).toLocaleString()} expected` : ''}</p>
           <p class="text-xs text-white/30">${fmt(e.starts_at)} → ${fmt(e.ends_at)}${over ? ' · ended' : ''}</p>
+          ${afterPartyHtml(e.id)}
         </div>
         <div class="flex gap-2 shrink-0 ml-2">
           <button data-edit="${e.id}" class="text-xs px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 transition-colors">Edit</button>

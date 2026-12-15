@@ -1,0 +1,55 @@
+name: Event Scout
+
+on:
+  schedule:
+    # Mondays 14:00 UTC = 6am PST (7am during daylight saving time).
+    - cron: '0 14 * * 1'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run (print, write nothing)'
+        type: boolean
+        default: true
+      source:
+        description: 'Only this source key (blank = all enabled)'
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: event-scout
+  cancel-in-progress: false
+
+jobs:
+  scout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run test:scout
+      # ETag cache, so unchanged pages aren't downloaded again.
+      - uses: actions/cache@v4
+        with:
+          path: agents/event-scout/.cache
+          key: event-scout-http-${{ github.run_id }}
+          restore-keys: event-scout-http-
+      - name: Run scout
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          REGION_COUNTIES: ${{ vars.REGION_COUNTIES }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          SOURCE: ${{ inputs.source }}
+        # inputs go through env vars, never pasted into the shell script
+        run: |
+          args=()
+          if [ "$DRY_RUN" = "true" ]; then args+=(--dry-run); fi
+          if [ -n "$SOURCE" ]; then args+=(--source "$SOURCE"); fi
+          node agents/event-scout/run.js "${args[@]}"

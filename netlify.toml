@@ -7,6 +7,11 @@
   schedule = "@daily"
 
 [[redirects]]
+  from = "/calendar/:token/:feed"
+  to = "/.netlify/functions/calendar?token=:token&feed=:feed"
+  status = 200
+
+[[redirects]]
   from = "/admin"
   to = "/admin.html"
   status = 200

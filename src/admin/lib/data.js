@@ -55,6 +55,50 @@ export async function listSlotAvailability() {
   return check(await supabase.from('slot_availability').select('*'))
 }
 
+// ---------- event scout ----------
+
+export async function listScoutQueue() {
+  return check(
+    await supabase
+      .from('event_candidates')
+      .select('*')
+      .eq('status', 'pending')
+      .order('score', { ascending: false })
+      .order('starts_at', { ascending: true })
+  )
+}
+
+export async function setCandidateStatus(ids, status, reason = null) {
+  check(
+    await supabase
+      .from('event_candidates')
+      .update({ status, reject_reason: reason, reviewed_at: new Date().toISOString() })
+      .in('id', ids)
+      .eq('status', 'pending')
+  )
+}
+
+// One transaction in the database: event + candidate + after-party leads.
+export async function approveCandidate(args) {
+  return check(await supabase.rpc('scout_approve_candidate', args))?.[0]
+}
+
+export async function createVenueFromScout(args) {
+  return check(await supabase.rpc('scout_create_venue', args))?.[0]
+}
+
+export async function listSourceRuns() {
+  return check(await supabase.from('source_runs').select('*').order('ran_at', { ascending: false }).limit(500))
+}
+
+export async function listVendorLeads() {
+  return check(await supabase.from('vendor_leads').select('*').order('found_at', { ascending: false }))
+}
+
+export async function updateVendorLeadStatus(id, status) {
+  check(await supabase.from('vendor_leads').update({ status }).eq('id', id))
+}
+
 // ---------- offers ----------
 
 export async function listOffers() {

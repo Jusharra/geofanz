@@ -233,14 +233,14 @@ function setLatLngInputs(container, lat, lng) {
 // box silently drops characters depending on the keyboard/region, which is
 // how "-119.7899" became -11978995792944772. Accept a "." or "," decimal and
 // the fancy minus some keyboards produce.
-function parseCoord(raw) {
+export function parseCoord(raw) {
   const t = String(raw ?? '').trim().replace(/−/g, '-').replace(/\s+/g, '')
   const s = /^-?\d+,\d+$/.test(t) ? t.replace(',', '.') : t
   return /^-?(\d+\.?\d*|\.\d+)$/.test(s) ? Number(s) : NaN
 }
 
 // Google Maps hands you "36.7321, -119.7899" in one go; paste it in either box.
-function parseCoordPair(text) {
+export function parseCoordPair(text) {
   const m = String(text ?? '').trim().match(/^(-?\d+(?:\.\d+)?)(?:\s*;\s*|\s*,\s+|\s+)(-?\d+(?:\.\d+)?)$/)
   return m ? { lat: m[1], lng: m[2] } : null
 }

@@ -339,3 +339,17 @@ and need an explicit go-ahead): `017` restores `stakes`/`proof`/`action`/
 `video_seconds` to `get_live_offers`; `018` revokes `anon` access to
 `slot_availability`, `recent_activity` and `token_integrity` (they were
 publicly readable through the REST API).
+
+---
+
+## Event Scout
+
+Weekly event discovery with a human review queue. Everything is documented in
+`agents/event-scout/README.md` (sources and their status, rules, secrets,
+calendar feeds). Tables come from migration `019_event_scout.sql`
+(`event_candidates`, `vendor_leads`, `source_runs`, `venue_aliases`): admin
+only, no anon or PUBLIC grants — keep it that way. The scout writes only to
+those tables; approving in admin creates an `events` row (never campaigns).
+
+`get_live_offers` still lacks `stakes`, `proof`, `action`, `video_seconds`
+(migration 017 restores them and has not been applied).
