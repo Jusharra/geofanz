@@ -588,12 +588,4 @@ function welcome() {
   }
 }
 
-async function start() {
-  try {
-    const permission = await navigator.permissions?.query({ name: 'geolocation' })
-    if (permission?.state === 'granted') return run()
-  } catch { /* Some browsers only support the native prompt. */ }
-  welcome()
-}
-
-start()
+welcome()
