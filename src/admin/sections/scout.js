@@ -40,15 +40,17 @@ export async function renderScoutSection(container) {
   container.innerHTML = `
     <h2 class="font-condensed font-bold uppercase tracking-wide text-lg mb-3">Event Scout</h2>
     <div class="grid lg:grid-cols-3 gap-6">
-      <div class="lg:col-span-2 space-y-3">
+      <div class="lg:col-span-2 min-w-0 space-y-3">
+        ${filtersHtml(queue)}
         <div class="flex flex-wrap items-center gap-2">
-          <p class="text-sm text-white/50 mr-auto"><span id="queue-count">${queue.length}</span> waiting for review, best first.</p>
-          <label class="flex items-center gap-1.5 text-xs text-white/50"><input type="checkbox" id="select-all" class="accent-hot" /> all</label>
+          <p class="text-sm text-white/70 mr-auto" aria-live="polite"><span id="queue-count"></span> waiting for review</p>
+          <label class="flex items-center gap-1.5 text-xs text-white/70"><input type="checkbox" id="select-all" class="accent-hot" /> Select visible</label>
           <input id="bulk-reason" placeholder="Reason" class="field-input !w-36 text-xs py-1" />
           <button id="bulk-reject" class="btn-secondary text-xs py-1.5 px-3">Reject selected</button>
         </div>
         <div id="queue" class="space-y-3">
-          ${queue.map(candidateHtml).join('') || '<p class="text-sm text-white/40">Nothing waiting. The scout runs Mondays.</p>'}
+          ${queue.map(candidateHtml).join('')}
+          <p id="queue-empty" class="text-sm text-white/70" hidden></p>
         </div>
       </div>
       <div class="space-y-4">
@@ -190,25 +192,93 @@ function leadsHtml(leads) {
   return `<section class="card p-3.5"><h3 class="font-condensed font-bold uppercase tracking-wide text-sm mb-1">Vendor leads (${leads.length})</h3><ul>${rows || '<li class="text-xs text-white/40">None yet.</li>'}</ul></section>`
 }
 
+function filtersHtml(queue) {
+  const cities = new Map()
+  for (const { city } of queue) {
+    const label = city?.trim()
+    if (label) cities.set(label.toLowerCase(), label)
+  }
+  const select = (name, label, options) => `
+    <label class="min-w-0"><span class="field-label">${label}</span>
+      <select name="${name}" class="field-select w-full text-sm">
+        ${options.map(([value, text]) => `<option value="${escapeAttr(value)}">${escapeHtml(text)}</option>`).join('')}
+      </select>
+    </label>`
+  return `<div id="scout-filters" role="group" aria-label="Filter candidates" class="card p-3 grid grid-cols-2 sm:grid-cols-3 gap-3 items-end">
+    ${select('type', 'Event type', [['', 'All types'], ...['sports','concert','festival','nightlife','professional','other'].map(t => [t, t[0].toUpperCase() + t.slice(1)])])}
+    ${select('city', 'City', [['', 'All cities'], ...Array.from(cities).sort(([a],[b]) => a.localeCompare(b)), ['?', 'City unknown']])}
+    ${select('venue', 'Venue status', [['', 'All venues'], ['missing', 'Needs venue'], ['matched', 'Venue matched']])}
+    ${['from','through'].map(name => `<label class="min-w-0"><span class="field-label">Starts ${name}</span>
+      <input type="date" name="${name}" class="field-input w-full min-w-0 text-sm" /></label>`).join('')}
+    <button type="button" class="btn-secondary text-xs" data-clear>Clear filters</button>
+  </div>`
+}
+
 function wireQueue(container, queue) {
   const count = container.querySelector('#queue-count')
+  const filters = container.querySelector('#scout-filters')
+  const all = container.querySelector('#select-all')
+  const empty = container.querySelector('#queue-empty')
+  const byId = new Map(queue.map(c => [c.id, c]))
+  const visible = () => [...container.querySelectorAll('[data-candidate]:not([hidden])')]
+  const syncSelection = () => {
+    const cards = visible()
+    const picked = cards.filter(card => card.querySelector('[data-pick]').checked).length
+    all.disabled = !cards.length
+    all.checked = picked > 0 && picked === cards.length
+    all.indeterminate = picked > 0 && picked < cards.length
+  }
+  const applyFilters = () => {
+    const read = name => filters.querySelector(`[name="${name}"]`).value
+    const type = read('type'), city = read('city'), venue = read('venue')
+    const from = read('from'), through = read('through')
+    const invalid = from && through && from > through
+    const cards = container.querySelectorAll('[data-candidate]')
+    let shown = 0
+    for (const card of cards) {
+      const c = byId.get(card.dataset.candidate)
+      const date = toLocalInputValue(c.starts_at).slice(0, 10)
+      const matches = (!type || type === c.event_type)
+        && (!city || city === (c.city?.trim().toLowerCase() || '?'))
+        && (!venue || venue === (c.matched_venue_id ? 'matched' : 'missing'))
+        && (!from || date >= from) && (!through || (date && date <= through))
+      card.hidden = !matches
+      if (matches) shown++
+      else card.querySelector('[data-pick]').checked = false
+    }
+    count.textContent = `${shown} of ${cards.length}`
+    empty.hidden = shown > 0
+    empty.textContent = invalid ? 'Choose an end date on or after the start date.'
+      : cards.length ? 'No matches. Try clearing the filters.' : 'Nothing waiting. The scout runs Mondays.'
+    syncSelection()
+  }
+  filters.addEventListener('change', applyFilters)
+  filters.querySelector('[data-clear]').addEventListener('click', () => {
+    filters.querySelectorAll('input, select').forEach(field => { field.value = '' })
+    applyFilters()
+  })
+  container.querySelector('#queue').addEventListener('change', e => {
+    if (e.target.matches('[data-pick]')) syncSelection()
+  })
+  applyFilters()
   const remove = (card) => {
     card.remove()
-    count.textContent = container.querySelectorAll('[data-candidate]').length
+    applyFilters()
   }
 
   container.querySelector('#select-all').addEventListener('change', (e) =>
-    container.querySelectorAll('[data-pick]').forEach((box) => (box.checked = e.target.checked))
+    visible().forEach(card => { card.querySelector('[data-pick]').checked = e.target.checked })
   )
 
   container.querySelector('#bulk-reject').addEventListener('click', async () => {
-    const cards = [...container.querySelectorAll('[data-candidate]')].filter((c) => c.querySelector('[data-pick]').checked)
+    const cards = visible().filter((c) => c.querySelector('[data-pick]').checked)
     const reason = container.querySelector('#bulk-reason').value.trim()
     if (!cards.length) return toastError('Select at least one listing.')
     if (!reason) return toastError('Give a reason for rejecting.')
     try {
       await setCandidateStatus(cards.map((c) => c.dataset.candidate), 'rejected', reason)
-      cards.forEach(remove)
+      cards.forEach(card => card.remove())
+      applyFilters()
       toastSuccess(`Rejected ${cards.length}.`)
     } catch (err) {
       toastError(err.message)
