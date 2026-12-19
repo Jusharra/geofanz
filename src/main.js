@@ -102,7 +102,7 @@ function shell(bodyHtml, { ctx = null, live = null } = {}) {
           </div>` : ''}
       </header>
       ${ctx ? `
-        <div class="bg-surface border-b border-line px-4 py-[9px] flex items-center justify-between gap-3">
+        <div class="venue-bar bg-surface border-b border-line px-4 py-[9px] flex items-center justify-between gap-3">
           <div class="font-condensed font-semibold uppercase tracking-[.1em] text-xs text-chalk truncate">${escapeHtml(ctx.where)}</div>
           ${ctx.endsAt ? `
             <div class="text-right shrink-0">
@@ -212,10 +212,10 @@ function renderOffers(offers, geo) {
   const cards = feed
     .map(
       (o) => `
-      <article class="w-full max-w-md bg-surface border border-line text-left overflow-hidden">
+      <article class="deal w-full max-w-md bg-surface border border-line text-left overflow-hidden">
         ${o.media_url && !o.video_url ? `<img src="${escapeHtml(o.media_url)}" alt="" class="w-full aspect-video object-cover" />` : ''}
         ${o.video_url ? `<div class="aspect-video bg-black relative" data-video-slot="${o.offer_id}">
-          <button type="button" data-play-video="${o.offer_id}" class="relative w-full h-full block">
+          <button type="button" aria-label="Play offer video" data-play-video="${o.offer_id}" class="relative w-full h-full block">
             ${o.video_poster_url ? `<img src="${escapeHtml(o.video_poster_url)}" alt="" class="w-full h-full object-cover" />` : ''}
             <span class="absolute inset-0 flex items-center justify-center bg-black/20">
               <span class="w-14 h-14 rounded-full bg-hot flex items-center justify-center shadow-lg">
@@ -249,7 +249,7 @@ function renderOffers(offers, geo) {
     .join('')
 
   const feedHtml = feed.length
-    ? `<div class="w-full flex flex-col items-center gap-3">${cards}</div>`
+    ? `<div class="deal-grid">${cards}</div>`
     : emptyNoticeHtml()
 
   shell(
@@ -448,9 +448,9 @@ function startSingleCountdown(el, iso) {
   tick()
 }
 
-function stateScreen({ mark, heading, body, buttonLabel, fine, onButton }) {
+function stateScreen({ heading, body, buttonLabel, fine, onButton }) {
   shell(`
-    <div class="font-display text-hot text-[44px] leading-none">${mark}</div>
+    <img src="/fan-pass.svg" class="mini-pass" alt="" />
     <div>
       <h1 class="font-condensed font-bold uppercase text-[29px] leading-[1.08]">${heading}</h1>
       <p class="text-[15px] leading-[1.55] text-[#b5aca6] mt-[11px] max-w-[280px] mx-auto">${body}</p>
@@ -467,9 +467,8 @@ function renderEmpty(venueName) {
 
 function renderOutside() {
   stateScreen({
-    mark: '◎',
     heading: "You're not at a venue yet",
-    body: 'These deals only work inside the stadium and the lots around it. Head over and check again — they\'re live until the event ends.',
+    body: 'Deals unlock inside participating venues and nearby lots. Head over and check again — they\'re live until the event ends.',
     buttonLabel: 'Check again',
     onButton: run,
   })
@@ -477,11 +476,10 @@ function renderOutside() {
 
 function renderDenied(retry) {
   stateScreen({
-    mark: '◉',
-    heading: 'Deals unlock at the stadium',
+    heading: 'Location unavailable',
     body: "We check your location once to see if you're at the venue. That's it — we don't track you, and we don't save your address.",
-    buttonLabel: 'Show me the deals',
-    fine: 'Your browser will ask permission next.',
+    buttonLabel: 'Try again',
+    fine: 'If access is blocked, allow location in your browser settings and retry.',
     onButton: retry,
   })
 }
@@ -556,4 +554,46 @@ async function run() {
   })
 }
 
-run()
+function welcome() {
+  shell(`
+    <section class="kickoff">
+      <div class="pitch">
+        <p class="kicker">Exclusive venue offers</p>
+        <h1>Game day.<br><span>Local deals.</span></h1>
+        <p class="intro">Unlock offers from nearby businesses while you’re at the event.</p>
+        <button id="locate" class="btn-primary">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          Find nearby deals <span aria-hidden="true">→</span>
+        </button>
+        <p class="permission">One location check to confirm you’re here. <a href="/privacy">Privacy</a></p>
+      </div>
+      <div class="pass-art" aria-hidden="true"><img src="/fan-pass.svg" alt="" /></div>
+    </section>
+    <section class="playbook" aria-label="How it works">
+      <div><b>01</b><h2>Check in</h2><p>Allow location at the venue.</p></div>
+      <div><b>02</b><h2>Pick a deal</h2><p>Tap to reveal your code.</p></div>
+      <div><b>03</b><h2>Show & save</h2><p>Let the vendor scan it once.</p></div>
+      <a href="/how-it-works">How it works ↗</a>
+    </section>
+  `)
+  document.getElementById('locate').addEventListener('click', run, { once: true })
+  const art = app.querySelector('.pass-art')
+  if (matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches) {
+    art.addEventListener('pointermove', e => {
+      const r = art.getBoundingClientRect()
+      art.style.setProperty('--tilt', ((e.clientX - r.left) / r.width - .5) * 15 + 'deg')
+      art.style.setProperty('--lift', (.5 - (e.clientY - r.top) / r.height) * 14 + 'deg')
+    })
+    art.addEventListener('pointerleave', () => art.removeAttribute('style'))
+  }
+}
+
+async function start() {
+  try {
+    const permission = await navigator.permissions?.query({ name: 'geolocation' })
+    if (permission?.state === 'granted') return run()
+  } catch { /* Some browsers only support the native prompt. */ }
+  welcome()
+}
+
+start()

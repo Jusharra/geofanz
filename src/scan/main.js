@@ -229,6 +229,7 @@ async function renderScanner(vendorUser) {
       </header>
 
       <main class="flex-1 flex flex-col items-center justify-center px-4 py-6 gap-6">
+        <h1 class="scan-title">Scan a fan’s code</h1>
         <div id="camera-wrap" class="w-full max-w-sm aspect-square rounded-2xl overflow-hidden bg-black relative">
           <video id="camera-video" class="w-full h-full object-cover" playsinline muted></video>
           <canvas id="camera-canvas" class="hidden"></canvas>
@@ -238,10 +239,10 @@ async function renderScanner(vendorUser) {
         <div id="result-screen" class="hidden w-full max-w-sm"></div>
 
         <form id="manual-form" class="w-full max-w-sm card p-4 space-y-3">
-          <p class="field-label">No signal? Key in the code</p>
-          <input id="manual-code" name="code" placeholder="6-character code" maxlength="6"
+          <p class="field-label">Enter a code manually</p>
+          <input id="manual-code" aria-label="Six-character code" name="code" placeholder="6-character code" maxlength="6"
             class="field-input uppercase text-center text-xl tracking-widest font-bold" />
-          <input id="manual-sale" name="sale" type="number" step="0.01" min="0" placeholder="Sale amount (optional)" class="field-input" />
+          <input id="manual-sale" aria-label="Sale amount (optional)" name="sale" type="number" step="0.01" min="0" placeholder="Sale amount (optional)" class="field-input" />
           <button type="submit" class="btn-primary w-full">Redeem</button>
         </form>
       </main>

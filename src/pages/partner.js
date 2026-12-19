@@ -33,13 +33,13 @@ function render() {
       </div>
       <div>
         <label class="field-label" for="event_interest">Which event do you want to be in?</label>
-        <input id="event_interest" name="event_interest" placeholder="e.g. Oct 10 vs. Boise State, or 'the whole season'" class="field-input" />
+        <input id="event_interest" name="event_interest" placeholder="Event name or season" class="field-input" />
       </div>
-      <button type="submit" class="btn-primary w-full">Submit</button>
+      <button type="submit" class="btn-primary w-full">Request a spot</button>
       <p id="partner-status" class="text-sm text-center"></p>
     </form>
 
-    <p class="text-white/40 text-xs mt-6 text-center">We'll reach out within one business day. If you'd rather just talk: <span class="placeholder">[PHONE]</span></p>
+    <p class="text-white/40 text-xs mt-6 text-center">We'll reach out within one business day. You can also email <a class="underline" href="mailto:vendors@hothandbuys.us">vendors@hothandbuys.us</a>.</p>
   `
 
   const form = document.getElementById('partner-form')

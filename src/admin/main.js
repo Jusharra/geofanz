@@ -242,7 +242,7 @@ function renderDashboard(user) {
   const label = meta.username || user?.email || ''
 
   root.innerHTML = `
-    <div class="min-h-dvh">
+    <div class="workspace min-h-dvh">
       <header class="app-header px-4 py-2.5 flex items-center justify-between gap-3">
         <div class="flex items-center gap-2">
           <div class="wordmark">Hot Hand <em>Buys</em></div>
@@ -258,10 +258,16 @@ function renderDashboard(user) {
           <button id="sign-out" class="btn-secondary text-sm py-1.5 px-3">Sign out</button>
         </div>
       </header>
-      <nav class="flex flex-wrap gap-1 px-4 pt-3 border-b border-line">
+      <label class="mobile-tabs">
+        <span class="field-label">Section</span>
+        <select id="section-picker" class="field-select">
+          ${TABS.map(t => `<option value="${t.id}" ${activeTab === t.id ? 'selected' : ''}>${t.label}</option>`).join('')}
+        </select>
+      </label>
+      <nav aria-label="Admin sections" class="flex flex-wrap gap-1 px-4 pt-3 border-b border-line">
         ${TABS.map(
           (t) => `
-          <button data-tab="${t.id}"
+          <button aria-current="${t.id === activeTab ? 'page' : 'false'}" data-tab="${t.id}"
             class="px-3 py-2 font-condensed font-bold uppercase tracking-wide text-xs rounded-t-lg whitespace-nowrap transition-colors ${
               t.id === activeTab ? 'bg-surface text-white' : 'text-white/40 hover:text-white/70'
             }">${t.label}</button>
@@ -276,14 +282,20 @@ function renderDashboard(user) {
     if (activeTab === 'venues') destroyVenuesMap()
     signOut()
   })
-  document.querySelectorAll('[data-tab]').forEach((btn) =>
-    btn.addEventListener('click', () => {
-      if (activeTab === 'venues' && btn.dataset.tab !== 'venues') destroyVenuesMap()
-      activeTab = btn.dataset.tab
-      renderDashboard(user)
-    })
+  const switchSection = id => {
+    if (activeTab === id) return
+    if (activeTab === 'venues') destroyVenuesMap()
+    activeTab = id
+    renderDashboard(user)
+    window.scrollTo(0, 0)
+  }
+  root.querySelectorAll('[data-tab]').forEach(btn =>
+    btn.addEventListener('click', () => switchSection(btn.dataset.tab))
   )
-
+  root.querySelector('#section-picker').addEventListener('change', e => {
+    switchSection(e.target.value)
+    root.querySelector('#section-picker').focus({ preventScroll: true })
+  })
   const content = document.getElementById('tab-content')
   const tab = TABS.find((t) => t.id === activeTab)
   content.innerHTML = '<p class="text-white/40 text-sm">Loading…</p>'

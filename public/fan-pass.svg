@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 470">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#ff4329"/><stop offset="1" stop-color="#ffbd64"/></linearGradient>
+ <pattern id="crowd" width="19" height="13" patternUnits="userSpaceOnUse"><path fill="#21182a" d="M0 0h19v13H0z"/><circle cx="3" cy="3" r="1.9" fill="#ff794c"/><circle cx="12" cy="9" r="2.1" fill="#fff0c6"/><circle cx="16" cy="2" r="1.4" fill="#984060"/></pattern>
+ <pattern id="lights" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4.5" cy="4.5" r="3.6" fill="#fff8de"/></pattern>
+ <pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse"><circle r="1" cx="2" cy="2" fill="#771a30"/></pattern>
+ <g id="tower"><path stroke="#22182b" stroke-width="6" d="M0 0v115"/><path d="M-33-15h66v30h-66z" stroke="#22182b" stroke-width="5" fill="url(#lights)"/></g>
+ <path id="star" d="M0-27Q3-3 22 0 3 3 0 27-3 3-22 0-3-3 0-27" fill="#ffe28a"/>
+ <clipPath id="scene"><rect width="366" height="224" rx="7"/></clipPath>
+ <path id="ticket" d="M16 0H394a15 15 0 0 0 30 0H495Q511 0 511 16V294Q511 310 495 310H424a15 15 0 0 0-30 0H16Q0 310 0 294V16Q0 0 16 0"/>
+</defs>
+<g transform="translate(58 59) rotate(10 245 155)"><use href="#ticket" fill="#bc301b"/><use href="#ticket" transform="translate(0 -6)" fill="#ff5a36"/><path d="M20 18H490V282H20Z" fill="none" stroke="#481927" stroke-width="2" stroke-dasharray="5 4"/></g>
+<g transform="translate(40 89) rotate(-10 250 150)">
+ <use href="#ticket" fill="#1c1019" transform="translate(-4 9)"/>
+ <use href="#ticket" fill="#fff0d1" stroke="#21182a" stroke-width="4"/>
+ <path stroke="#21182a" stroke-width="2" stroke-dasharray="6 5" d="M409 20V290"/>
+ <g transform="translate(21 61)" clip-path="url(#scene)">
+ <path fill="url(#sky)" d="M0 0H366V224H0z"/>
+ <path fill="url(#dots)" opacity=".4" d="M0 0H366V103H0z"/>
+ <circle cx="183" cy="109" r="82" fill="#ffdf81"/>
+ <path fill="#ffeec0" d="M0 68h132L0 77M366 59H229L366 53M32 91H291L0 95"/>
+ <path fill="#bd3c34" d="M0 113 81 88 107 102 154 91 182 101 232 79 301 104 366 83V152H0"/>
+ <use href="#tower" transform="translate(51 39) rotate(-10)"/><use href="#tower" transform="translate(315 39) rotate(10)"/>
+ <use href="#tower" transform="translate(117 88) scale(.48)"/><use href="#tower" transform="translate(249 88) scale(.48)"/>
+ <path fill="#21182a" d="M0 78Q183 162 366 78V230H0"/>
+ <path fill="url(#crowd)" d="M0 85Q183 169 366 85V200H0"/>
+ <path d="M0 113Q183 177 366 113M0 143Q183 183 366 143" fill="none" stroke="#ff6d39" stroke-width="5"/>
+ <path fill="#fc542c" stroke="#21182a" stroke-width="10" d="M-28 199 117 158H249L394 199V246H-28Z"/>
+ <path fill="none" stroke="#fff1cc" stroke-width="2" d="M-20 215 124 161H242L386 215M183 160V230M144 160 68 224M222 160 298 224M81 177H285M32 195H334M0 218H366"/>
+ <ellipse cx="183" cy="171" rx="25" ry="5" fill="#5f1b23" opacity=".7"/>
+ <path fill="#1a1521" stroke="#fff1cd" stroke-width="5" d="M183 163C173 147 138 127 138 95a45 45 0 1 1 90 0c0 32-35 52-45 68Z"/>
+ <path fill="#ff5a36" d="M183 60c2 26-34 31-14 56-1-13 16-15 17-28 13 11 14 21 10 30 18-10 18-28 9-38 0 7-4 10-6 11 2-13-5-24-16-31"/>
+ </g>
+ <g fill="#21182a" font-family="Arial,sans-serif" font-weight="900">
+ <text x="21" y="42" font-size="29" letter-spacing="-1">HOT HAND BUYS</text><text x="384" y="39" text-anchor="end" font-size="14" letter-spacing="2">FAN PASS</text>
+ <g transform="translate(490 24) rotate(90)"><text font-family="monospace" font-size="15" letter-spacing="3" y="56">★ ADMIT ONE ★</text>
+ <path d="M0 0v35h1V0ZM5 0v35h3V0ZM10 0v35h2V0ZM15 0v35h4V0ZM20 0v35h2V0ZM25 0v35h1V0ZM30 0v35h1V0ZM35 0v35h1V0ZM40 0v35h3V0ZM45 0v35h2V0ZM50 0v35h4V0ZM55 0v35h2V0ZM60 0v35h1V0ZM65 0v35h1V0ZM70 0v35h1V0ZM75 0v35h3V0ZM80 0v35h2V0ZM85 0v35h4V0ZM90 0v35h2V0ZM95 0v35h1V0ZM100 0v35h1V0ZM105 0v35h1V0ZM110 0v35h3V0ZM115 0v35h2V0ZM120 0v35h4V0ZM125 0v35h2V0ZM130 0v35h1V0ZM135 0v35h1V0ZM140 0v35h1V0ZM145 0v35h3V0ZM150 0v35h2V0ZM155 0v35h4V0ZM160 0v35h2V0ZM165 0v35h1V0ZM170 0v35h1V0ZM175 0v35h1V0ZM180 0v35h3V0ZM185 0v35h2V0ZM190 0v35h4V0ZM195 0v35h2V0ZM200 0v35h1V0ZM205 0v35h1V0ZM210 0v35h1V0ZM215 0v35h3V0ZM220 0v35h2V0ZM225 0v35h4V0ZM230 0v35h2V0ZM235 0v35h1V0ZM240 0v35h1V0ZM245 0v35h1V0ZM250 0v35h3V0ZM255 0v35h2V0ZM260 0v35h4V0Z"/></g></g>
+</g>
+<use href="#star" transform="translate(45 98) scale(1.3)"/><use href="#star" transform="translate(553 356)"/><use href="#star" transform="translate(518 383) scale(.55)"/><use href="#star" transform="translate(90 61) scale(.45)"/>
+</svg>

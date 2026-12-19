@@ -54,7 +54,7 @@ function render() {
         <label class="field-label" for="contact_info">Your email or phone (optional)</label>
         <input id="contact_info" name="contact_info" placeholder="Only if you want a reply" class="field-input" />
       </div>
-      <button type="submit" class="btn-primary w-full">Send</button>
+      <button type="submit" class="btn-primary w-full">Send report</button>
       <p id="report-status" class="text-sm text-center"></p>
     </form>
 

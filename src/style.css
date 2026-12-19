@@ -1,30 +1,30 @@
-/* Brand fonts -- see fan-page-brand.html. Archivo Black for the wordmark
-   and anything shouting a number; Barlow Condensed for headings/labels;
-   Barlow for body text. @import must come before @import "tailwindcss". */
-@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap');
+@import "@fontsource/archivo-black/latin-400.css";
+@import "@fontsource/barlow-condensed/latin-700.css";
+@import "@fontsource-variable/dm-sans/index.css";
 @import "tailwindcss";
+@import "./stadium.css";
 
 @theme {
-  --color-bg: #14110f;
-  --color-surface: #221d1a;
-  --color-surface-2: #332b27;
-  --color-hot: #e8380d;
+  --color-bg: #121114;
+  --color-surface: #201f25;
+  --color-surface-2: #302e36;
+  --color-hot: #ff613d;
   --color-hot-dim: #a8290a;
-  --color-paper: #f6f2ed;
-  --color-chalk: #9b938d;
-  --color-line: #2e2724;
+  --color-paper: #fff4dc;
+  --color-chalk: #b9b6bf;
+  --color-line: #3b3840;
   --color-live: #3ddc7f;
 
   --font-display: 'Archivo Black', sans-serif;
   --font-condensed: 'Barlow Condensed', sans-serif;
-  --font-sans: 'Barlow', system-ui, -apple-system, sans-serif;
+  --font-sans: 'DM Sans Variable', system-ui, -apple-system, sans-serif;
 }
 
 html, body {
   background: var(--color-bg);
   color: var(--color-paper);
   font-family: var(--font-sans);
-  height: 100%;
+  min-height: 100%;
 }
 
 #app,
@@ -46,13 +46,13 @@ html, body {
   color: var(--color-hot);
 }
 
-/* Sticky app header -- the 3px hot rule is the whole branding job. */
+/* Shared sticky positioning. */
 .app-header {
   position: sticky;
   top: 0;
   z-index: 50;
   background: var(--color-bg);
-  border-bottom: 3px solid var(--color-hot);
+  border-bottom: 1px solid var(--color-line);
 }
 
 @keyframes reveal {
@@ -108,7 +108,7 @@ html, body {
   outline: none;
   border-color: var(--color-hot);
   box-shadow: 0 0 0 3px rgba(255, 61, 26, 0.25);
-  background: rgba(0, 0, 0, 0.35);
+  background-color: rgba(0, 0, 0, 0.35);
 }
 
 .field-input:disabled,

@@ -42,22 +42,22 @@ export async function renderDashboardSection(container) {
       </label>
     </div>
 
-    <div class="grid grid-cols-2 gap-3 mb-4 max-w-md">
+    <div class="metrics grid grid-cols-2 gap-3 mb-4">
       <div class="card px-4 py-3">
         <p class="field-label !mb-0">Upcoming events</p>
         <p class="font-display text-2xl text-hot tabular-nums">${upcomingEvents}</p>
       </div>
       <div class="card px-4 py-3">
-        <p class="field-label !mb-0">Open slots, upcoming</p>
+        <p class="field-label !mb-0">Open slots</p>
         <p class="font-display text-2xl tabular-nums">${totalOpen}</p>
       </div>
     </div>
 
     <h3 class="font-condensed font-bold uppercase tracking-wide text-sm text-white/70 mb-2">Slots by event</h3>
-    <p class="text-xs text-white/40 mb-3">"6 of 10 gone" is the line that closes vendors — this is where you read it. House ads only fill what's left unsold.</p>
+    <p class="text-xs text-white/40 mb-3">House ads fill unsold slots and move out when a vendor books.</p>
 
     <div class="overflow-x-auto rounded-xl border border-white/10">
-      <table class="w-full text-sm">
+      <table class="slot-table w-full text-sm">
         <thead class="bg-surface text-white/50 text-xs uppercase">
           <tr>
             <th class="text-left px-3 py-2">Venue</th>
@@ -82,10 +82,10 @@ export async function renderDashboardSection(container) {
               <td class="px-3 py-2">
                 ${r.event_name ? `${escapeHtml(r.event_name)}<span class="block text-xs text-white/40">${fmtDate(r.starts_at)}</span>` : '<span class="text-white/30">no event</span>'}
               </td>
-              <td class="px-3 py-2 text-right whitespace-nowrap">${sold} <span class="text-white/40">of ${r.slot_limit}</span></td>
-              <td class="px-3 py-2 text-right ${over ? 'text-amber-400 font-bold' : open === 0 ? 'text-white/40' : 'text-live font-semibold'}">${over ? `0 <span class="text-xs font-normal">(over by ${-open})</span>` : open}</td>
-              <td class="px-3 py-2 text-right">${Number(r.house_filling ?? 0)}</td>
-              <td class="px-3 py-2 text-right font-semibold">${money(r.revenue)}</td>
+              <td data-label="Sold" class="px-3 py-2 text-right whitespace-nowrap">${sold} <span class="text-white/40">of ${r.slot_limit}</span></td>
+              <td data-label="Open" class="px-3 py-2 text-right ${over ? 'text-amber-400 font-bold' : open === 0 ? 'text-white/40' : 'text-live font-semibold'}">${over ? `0 <span class="text-xs font-normal">(over by ${-open})</span>` : open}</td>
+              <td data-label="House" class="px-3 py-2 text-right">${Number(r.house_filling ?? 0)}</td>
+              <td data-label="Revenue" class="px-3 py-2 text-right font-semibold">${money(r.revenue)}</td>
             </tr>`
               })
               .join('') ||
