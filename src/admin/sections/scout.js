@@ -214,6 +214,7 @@ function filtersHtml(queue) {
     ${select('venue', 'Venue status', [['', 'All venues'], ['missing', 'Needs venue'], ['matched', 'Venue matched']])}
     ${['from','through'].map(name => `<label class="min-w-0"><span class="field-label">Starts ${name}</span>
       <input type="date" name="${name}" class="field-input w-full min-w-0 text-sm" /></label>`).join('')}
+    ${select('sort', 'Sort by', [['score', 'Highest score'], ['date', 'Earliest first']])}
     <button type="button" class="btn-secondary text-xs" data-clear>Clear filters</button>
   </div>`
 }
@@ -262,10 +263,29 @@ function wireQueue(container, queue) {
       : cards.length ? 'No matches. Try clearing the filters.' : 'Nothing waiting. The scout runs Mondays.'
     syncSelection()
   }
+  const sort = filters.querySelector('[name=sort]')
+  // Restore the server's score order without replacing partially edited forms.
+  const rank = new Map(queue.map((c, i) => [c.id, i]))
+  const startKey = c => {
+    if (!c.starts_at) return Infinity
+    const start = new Date(c.starts_at)
+    // Place date-only listings after timed events on the same displayed day.
+    return c.time_tbd ? start.setHours(23, 59, 59, 999) : start.getTime()
+  }
+  sort.addEventListener('change', () => {
+    const list = container.querySelector('#queue')
+    const cards = [...list.querySelectorAll('[data-candidate]')]
+    cards.sort((a, b) => {
+      const left = a.dataset.candidate, right = b.dataset.candidate
+      const diff = sort.value === 'date' ? startKey(byId.get(left)) - startKey(byId.get(right)) : 0
+      return diff || rank.get(left) - rank.get(right)
+    })
+    list.append(...cards)
+  })
   filters.addEventListener('change', applyFilters)
   filters.querySelector('[name=search]').addEventListener('input', applyFilters)
   filters.querySelector('[data-clear]').addEventListener('click', () => {
-    filters.querySelectorAll('input, select').forEach(field => { field.value = '' })
+    filters.querySelectorAll('input, select').forEach(field => { if (field !== sort) field.value = '' })
     applyFilters()
   })
   container.querySelector('#queue').addEventListener('change', e => {
