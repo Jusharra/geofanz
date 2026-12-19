@@ -205,6 +205,10 @@ function filtersHtml(queue) {
       </select>
     </label>`
   return `<div id="scout-filters" role="group" aria-label="Filter candidates" class="card p-3 grid grid-cols-2 sm:grid-cols-3 gap-3 items-end">
+    <label class="col-span-2 min-w-0"><span class="field-label">Search</span>
+      <input name="search" type="search" placeholder="Event name or venue" class="field-input w-full min-w-0 text-sm" />
+    </label>
+    ${select('time', 'Start time', [['', 'All times'], ['missing', 'Missing start time'], ['known', 'Time provided']])}
     ${select('type', 'Event type', [['', 'All types'], ...['sports','concert','festival','nightlife','professional','other'].map(t => [t, t[0].toUpperCase() + t.slice(1)])])}
     ${select('city', 'City', [['', 'All cities'], ...Array.from(cities).sort(([a],[b]) => a.localeCompare(b)), ['?', 'City unknown']])}
     ${select('venue', 'Venue status', [['', 'All venues'], ['missing', 'Needs venue'], ['matched', 'Venue matched']])}
@@ -220,6 +224,7 @@ function wireQueue(container, queue) {
   const all = container.querySelector('#select-all')
   const empty = container.querySelector('#queue-empty')
   const byId = new Map(queue.map(c => [c.id, c]))
+  const venueNames = new Map(venues.map(v => [v.id, v.name]))
   const visible = () => [...container.querySelectorAll('[data-candidate]:not([hidden])')]
   const syncSelection = () => {
     const cards = visible()
@@ -232,6 +237,8 @@ function wireQueue(container, queue) {
     const read = name => filters.querySelector(`[name="${name}"]`).value
     const type = read('type'), city = read('city'), venue = read('venue')
     const from = read('from'), through = read('through')
+    const search = read('search').trim().toLowerCase()
+    const time = read('time')
     const invalid = from && through && from > through
     const cards = container.querySelectorAll('[data-candidate]')
     let shown = 0
@@ -239,6 +246,9 @@ function wireQueue(container, queue) {
       const c = byId.get(card.dataset.candidate)
       const date = toLocalInputValue(c.starts_at).slice(0, 10)
       const matches = (!type || type === c.event_type)
+        && (!time || time === (c.time_tbd || !c.starts_at ? 'missing' : 'known'))
+        && (!search || [c.title, c.venue_text, venueNames.get(c.matched_venue_id)]
+          .some(name => name?.toLowerCase().includes(search)))
         && (!city || city === (c.city?.trim().toLowerCase() || '?'))
         && (!venue || venue === (c.matched_venue_id ? 'matched' : 'missing'))
         && (!from || date >= from) && (!through || (date && date <= through))
@@ -253,6 +263,7 @@ function wireQueue(container, queue) {
     syncSelection()
   }
   filters.addEventListener('change', applyFilters)
+  filters.querySelector('[name=search]').addEventListener('input', applyFilters)
   filters.querySelector('[data-clear]').addEventListener('click', () => {
     filters.querySelectorAll('input, select').forEach(field => { field.value = '' })
     applyFilters()
